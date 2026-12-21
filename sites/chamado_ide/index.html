@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add("js")</script>
+  <title>Chamado Ide · Convites, agenda e equipe para ministros e igrejas</title>
+  <meta name="description" content="Organize convites num kanban, a agenda, a escala da equipe e a ficha de cada evento. Para igrejas, site pronto e ofertas por Pix. Teste grátis por 30 dias, sem cartão.">
+  <meta property="og:title" content="Chamado Ide">
+  <meta property="og:description" content="Convites, agenda e equipe em ordem para ministros e igrejas. Teste grátis por 30 dias, sem cartão.">
+  <meta property="og:image" content="assets/frames/poster.jpg">
+  <meta property="og:url" content="https://chamadoide.com.br">
+  <meta name="theme-color" content="#FBF8F1">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/frames/poster.jpg">
+  <link rel="stylesheet" href="estilo.css">
+  <!-- Fonte: Plus Jakarta Sans (OFL), servida localmente. Ícones: Lucide (ISC), em SVG inline. -->
+</head>
+<body>
+
+<header class="topo">
+  <a href="#inicio" class="marca" aria-label="Chamado Ide, início"><span class="marca-texto">Chamado Ide</span></a>
+  <nav class="menu" id="menu" aria-label="Principal">
+    <a href="#recursos">Recursos</a>
+    <a href="#planos">Planos</a>
+    <a href="https://login.chamadoide.com.br/entrar">Entrar</a>
+    <a href="https://app.chamadoide.com.br" class="botao">Começar meu teste grátis</a>
+  </nav>
+  <a href="https://app.chamadoide.com.br" class="botao botao--topo">Começar teste grátis</a>
+  <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main>
+
+  <!-- ABERTURA. Faixas medidas no filme preparado (fonte/abertura.mp4, 13,1 s):
+       0–12% mesa · 18–48% kanban na tela · 52–66% um bloco acende em Confirmado ·
+       67–81% passagem pela luz (sem texto) · 84–100% palco pronto. -->
+  <section id="inicio" class="cine" style="--altura: 600svh" aria-label="Abertura">
+    <div class="cine-palco">
+      <img class="cine-poster" src="assets/frames/poster.jpg" alt="Mesa de madeira com o case do violão aberto e o celular ao lado do caderno, na luz do fim da tarde" fetchpriority="high">
+      <canvas class="cine-canvas" aria-hidden="true"></canvas>
+      <div class="cine-sombra cine-sombra--topo"></div>
+      <div class="cine-sombra cine-sombra--esquerda"></div>
+      <div class="cine-sombra cine-sombra--direita"></div>
+      <div class="cine-sombra cine-sombra--base"></div>
+      <div class="cine-progresso" aria-hidden="true"></div>
+
+      <div class="momento momento--primeiro ativo" data-de="0" data-ate="0.14" data-lado="esquerda">
+        <h1>Seus convites e sua agenda em ordem</h1>
+        <p class="apoio">Para ministros e igrejas. Teste grátis por 30 dias, sem cartão.</p>
+        <div class="acoes">
+          <a href="https://app.chamadoide.com.br" class="botao botao--claro">Começar meu teste grátis</a>
+          <a href="#planos" class="botao botao--contorno-claro">Ver os planos</a>
+        </div>
+      </div>
+      <div class="momento momento--direita" data-de="0.18" data-ate="0.48" data-lado="direita">
+        <p class="destaque">Cada convite numa coluna</p>
+        <p class="apoio">Novo convite, em conversa, confirmado e realizado. Nada se perde no meio do WhatsApp.</p>
+      </div>
+      <div class="momento momento--direita" data-de="0.52" data-ate="0.66" data-lado="direita">
+        <p class="destaque">A IA prepara. Você aprova.</p>
+        <p class="apoio">O atendimento no seu WhatsApp coleta os dados do convite. Data, valor e presença só com o seu sim.</p>
+      </div>
+      <div class="momento" data-de="0.84" data-ate="1" data-lado="esquerda">
+        <p class="destaque">Sua equipe chega sabendo o horário</p>
+        <p class="apoio">Escala, checklist e lembretes pelo WhatsApp em cada evento.</p>
+        <a href="https://app.chamadoide.com.br" class="botao botao--claro">Começar meu teste grátis</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DORES -->
+  <section class="secao dores" data-secao="frase" aria-label="O que o Chamado Ide resolve">
+    <div class="contem" data-revelar>
+      <hr class="frase-filete">
+      <p class="frase-grande">Convite perdido no WhatsApp. Agenda no papel. Equipe perguntando o horário no dia. <span class="tom">E a igreja sem site, com a oferta ainda sem Pix.</span></p>
+      <p>O Chamado Ide junta tudo isso num login só, para ministros e para igrejas.</p>
+    </div>
+  </section>
+
+  <!-- RECURSOS: o seletor troca a lista, o print e o plano em destaque, e já marca o formulário -->
+  <section id="recursos" class="secao" data-secao="recursos">
+    <div class="contem">
+      <div class="secao-cabeca" data-revelar>
+        <h2>O que entra na sua conta</h2>
+      </div>
+
+      <div class="publico" role="tablist" aria-label="Escolha o seu perfil">
+        <button type="button" role="tab" id="aba-ministro" aria-controls="painel-ministro" aria-selected="true" data-publico="ministro">Sou ministro</button>
+        <button type="button" role="tab" id="aba-igreja" aria-controls="painel-igreja" aria-selected="false" tabindex="-1" data-publico="igreja">Sou igreja</button>
+      </div>
+
+      <div class="painel" id="painel-ministro" role="tabpanel" aria-labelledby="aba-ministro" data-painel="ministro">
+        <h3 class="painel-titulo">Para ministros</h3>
+        <div class="painel-grade">
+          <ul class="recursos">
+            <li class="recurso"><span class="recurso-icone"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 7v7"/><path d="M12 7v4"/><path d="M16 7v9"/></svg></span><div><h3>Kanban de convites</h3><p>Quatro colunas, do primeiro contato ao evento realizado.</p></div></li>
+            <li class="recurso"><span class="recurso-icone"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><rect width="8" height="6" x="8" y="12" rx="1"/><path d="M10 12v-2a2 2 0 1 1 4 0v2"/></svg></span><div><h3>Agenda e ficha do evento</h3><p>Público, equipe e restrito: cada pessoa vê só o que precisa.</p></div></li>
+            <li class="recurso"><span class="recurso-icone"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg></span><div><h3>Escala, checklist e PDF</h3><p>Quem vai, o que levar e a ficha pronta para a igreja.</p></div></li>
+            <li class="recurso"><span class="recurso-icone"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></span><div><h3>Atendimento por IA no seu WhatsApp</h3><p>Coleta os dados e prepara a resposta. Envia depois da sua aprovação.</p></div></li>
+            <li class="recurso"><span class="recurso-icone"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><div><h3>Sua página pública</h3><p>Modelos prontos, as suas cores e domínio próprio.</p></div></li>
+            <li class="recurso"><span class="recurso-icone"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><div><h3>Lembretes pelo WhatsApp</h3><p>Para você e para a equipe, antes de cada evento.</p></div></li>
+          </ul>
+          <!-- Vídeo da tela de convites (9:19,5). O poster é o primeiro quadro e fica sozinho com movimento reduzido. -->
+          <figure class="celular">
+            <video class="celular-video" muted loop playsinline preload="none" width="658" height="1428"
+              poster="assets/img/convites-ministro.webp" data-src="assets/video/convites-ministro.mp4"
+              aria-label="Tela de convites do ministro passando pelas colunas Novo convite, Em conversa, Confirmado e Realizado"></video>
+          </figure>
+        </div>
+      </div>
+
+      <div class="painel" id="painel-igreja" role="tabpanel" aria-labelledby="aba-igreja" data-painel="igreja">
+        <h3 class="painel-titulo">Para igrejas</h3>
+        <div class="painel-grade">
+          <ul class="recursos">
+            <li class="recurso"><span class="recurso-icone"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="7" x="3" y="3" rx="1"/><rect width="9" height="7" x="3" y="14" rx="1"/><rect width="5" height="7" x="16" y="14" rx="1"/></svg></span><div><h3>Site pronto da igreja</h3><p>A igreja no ar sem montar um site do zero.</p></div></li>
+            <li class="recurso"><span class="recurso-icone"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg></span><div><h3>Ofertas por Pix com QR Code</h3><p>Aponte a câmera e contribua na hora.</p></div></li>
+            <li class="recurso"><span class="recurso-icone"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/></svg></span><div><h3>Recepção dos ministros convidados</h3><p>A chegada de cada convidado organizada para a equipe.</p></div></li>
+          </ul>
+          <!-- Vídeo do site da igreja (9:19,5). A folga branca em cima e embaixo já vem no próprio vídeo. -->
+          <figure class="celular">
+            <video class="celular-video celular-video--sem-folga" muted loop playsinline preload="none" width="658" height="1428"
+              poster="assets/img/site-igreja.webp" data-src="assets/video/site-igreja.mp4"
+              aria-label="Site pronto da igreja rolando pelas seções de horários de culto, localização, liderança, ofertas por Pix e contato"></video>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- O CAMINHO DE UM CONVITE: quadro do próprio filme + os quatro estágios (a assinatura da marca) -->
+  <section id="como-funciona" class="secao" data-secao="dupla">
+    <div class="contem caminho-grade">
+      <figure class="caminho-foto" data-revelar>
+        <img src="assets/img/convite-mesa.webp" alt="Celular sobre a mesa com quatro colunas de convites e um cartão aceso na coluna de confirmados" loading="lazy" width="1350" height="1080">
+      </figure>
+      <div data-revelar>
+        <h2>O caminho de um convite</h2>
+        <p>Do primeiro contato ao evento realizado, cada convite fica numa coluna.</p>
+        <ol class="estagios">
+          <li class="estagio"><h3>Novo convite</h3><p>O pedido chega pelo WhatsApp ou pela sua página, e a IA anota os dados.</p></li>
+          <li class="estagio"><h3>Em conversa</h3><p>A IA prepara a resposta. Você lê, ajusta e aprova antes do envio.</p></li>
+          <li class="estagio"><h3>Confirmado</h3><p>Data, valor e presença só se confirmam com o seu sim. O evento entra na agenda.</p></li>
+          <li class="estagio"><h3>Realizado</h3><p>Escala, checklist e ficha em PDF ficam guardados com o evento.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANOS: o plano do perfil escolhido fica em destaque -->
+  <section id="planos" class="secao" data-secao="planos">
+    <div class="contem">
+      <div class="secao-cabeca" data-revelar>
+        <h2>Planos com 30 dias grátis</h2>
+      </div>
+      <div class="planos-grade" data-revelar>
+        <article class="plano em-destaque" data-plano="ministro" aria-labelledby="plano-ministro">
+          <h3 id="plano-ministro">Ministro</h3>
+          <p class="plano-para">Cantores, pregadores, pastores, grupos de louvor e bandas.</p>
+          <p class="preco"><span class="preco-moeda">R$</span><span class="preco-valor">49,90</span><span class="preco-periodo">por mês</span></p>
+          <p class="plano-nota">Preço de lançamento travado por 12 meses. Depois, R$ 69,90 por mês.</p>
+          <ul class="plano-itens">
+            <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Kanban de convites, agenda e ficha do evento</li>
+            <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Atendimento por IA com até 300 respostas por mês</li>
+            <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Página pública com domínio próprio</li>
+            <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Escala, checklist, PDF e lembretes</li>
+          </ul>
+          <a href="https://app.chamadoide.com.br" class="botao">Começar meu teste grátis</a>
+        </article>
+        <article class="plano" data-plano="igreja" aria-labelledby="plano-igreja">
+          <h3 id="plano-igreja">Igreja</h3>
+          <p class="plano-para">Igrejas que recebem ministros e querem site e Pix.</p>
+          <p class="preco"><span class="preco-moeda">R$</span><span class="preco-valor">237</span><span class="preco-periodo">por mês</span></p>
+          <p class="plano-nota">Para a igreja inteira, num login só.</p>
+          <ul class="plano-itens">
+            <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Site pronto da igreja</li>
+            <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Ofertas por Pix com QR Code</li>
+            <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Recepção dos ministros convidados</li>
+          </ul>
+          <a href="https://app.chamadoide.com.br" class="botao">Começar meu teste grátis</a>
+        </article>
+      </div>
+      <ul class="condicoes">
+        <li>30 dias grátis, sem cartão</li>
+        <li>Cartão ou Pix pelo Mercado Pago</li>
+        <li>Cancele quando quiser: o acesso vale até o fim do período pago</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- QUEM JÁ USA. FICTÍCIO: números e depoimentos inventados para o protótipo. Trocar tudo antes de publicar. -->
+  <section id="quem-usa" class="secao" data-secao="depoimentos">
+    <div class="contem">
+      <div class="secao-cabeca" data-revelar>
+        <h2>Quem já organiza a agenda aqui</h2>
+      </div>
+      <dl class="numeros" data-revelar>
+        <!-- FICTÍCIO: trocar antes de publicar -->
+        <div data-ficticio><dt>convites organizados no kanban</dt><dd>1.240</dd></div>
+        <!-- FICTÍCIO: trocar antes de publicar -->
+        <div data-ficticio><dt>ministérios e igrejas usando</dt><dd>86</dd></div>
+        <!-- FICTÍCIO: trocar antes de publicar -->
+        <div data-ficticio><dt>eventos na agenda este mês</dt><dd>312</dd></div>
+      </dl>
+      <div class="falas" data-revelar>
+        <!-- FICTÍCIO: trocar antes de publicar -->
+        <figure class="fala fala--grande" data-ficticio>
+          <blockquote>Eu perdia convite no meio das conversas. Hoje abro o kanban e sei a quem responder primeiro.</blockquote>
+          <figcaption><strong>Davi M.</strong>, cantor</figcaption>
+        </figure>
+        <!-- FICTÍCIO: trocar antes de publicar -->
+        <figure class="fala" data-ficticio>
+          <blockquote>A ficha do evento chega à igreja antes de mim. Ninguém liga no dia perguntando o horário.</blockquote>
+          <figcaption><strong>Pr. Elias T.</strong>, pregador</figcaption>
+        </figure>
+        <!-- FICTÍCIO: trocar antes de publicar -->
+        <figure class="fala" data-ficticio>
+          <blockquote>O site ficou pronto e a oferta por Pix saiu do papel.</blockquote>
+          <figcaption><strong>Igreja Morada do Ipê</strong>, equipe de recepção</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERGUNTAS: só com respostas confirmadas no brief -->
+  <section id="perguntas" class="secao" data-secao="perguntas">
+    <div class="contem perguntas-grade">
+      <h2 data-revelar>Perguntas antes do teste</h2>
+      <div data-revelar>
+        <details class="pergunta"><summary>A IA responde sozinha no meu WhatsApp</summary><p>Ela coleta os dados do convite e prepara a resposta. Nada que confirme data, valor ou presença sai sem a sua aprovação.</p></details>
+        <details class="pergunta"><summary>Preciso de cartão para testar</summary><p>Não. São 30 dias grátis, sem cartão. Depois, você paga no cartão ou no Pix, pelo Mercado Pago.</p></details>
+        <details class="pergunta"><summary>Como funciona o cancelamento</summary><p>Você cancela quando quiser. O acesso continua até o fim do período já pago.</p></details>
+        <details class="pergunta"><summary>Ministro e igreja usam o mesmo login</summary><p>Sim. O Chamado Ide tem um login só para os dois perfis.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO: o formulário vai para o endpoint de config.js (no Rails, /contato) -->
+  <section id="contato" class="secao" data-secao="visita">
+    <div class="contem contato-grade">
+      <div class="contato-dados" data-revelar>
+        <h2>Fale com a equipe</h2>
+        <p>Dúvidas sobre os planos ou sobre como levar a sua agenda para cá.</p>
+        <div class="acoes">
+          <a class="botao" data-whats href="https://wa.me/5511991308008"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Conversar no WhatsApp</a>
+        </div>
+        <p class="contato-entrar">Já tem conta? <a class="link" href="https://login.chamadoide.com.br/entrar">Entrar no Chamado Ide</a></p>
+      </div>
+      <form class="form" action="/contato" method="post" novalidate data-revelar>
+        <h3>Mande uma mensagem</h3>
+        <div class="campo">
+          <label for="f-nome">Nome</label>
+          <input id="f-nome" name="nome" autocomplete="name" required>
+        </div>
+        <div class="campo">
+          <label for="f-tel">WhatsApp</label>
+          <input id="f-tel" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" required>
+        </div>
+        <div class="campo campo--inteiro">
+          <label for="f-email">E-mail</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <fieldset class="campo campo--inteiro">
+          <legend>Você é</legend>
+          <div class="perfil">
+            <label><input type="radio" name="perfil" value="ministro" checked required><span>Sou ministro</span></label>
+            <label><input type="radio" name="perfil" value="igreja"><span>Sou igreja</span></label>
+          </div>
+        </fieldset>
+        <div class="campo campo--inteiro">
+          <label for="f-msg">Mensagem</label>
+          <textarea id="f-msg" name="mensagem" rows="4"></textarea>
+        </div>
+        <!-- Antispam sem terceiros: campo isca + tempo mínimo (conferir os dois também no servidor) -->
+        <div class="pote" aria-hidden="true">
+          <label for="f-site">Não preencha este campo</label>
+          <input id="f-site" type="text" name="site" tabindex="-1" autocomplete="off">
+        </div>
+        <input type="hidden" name="inicio" value="">
+        <p class="form-aviso">Usamos estes dados só para responder ao seu contato. Leia a <a href="/privacidade">política de privacidade</a>.</p>
+        <button type="submit" class="botao">Enviar mensagem</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="contem">
+    <a href="#inicio" class="marca" aria-label="Chamado Ide, voltar ao início"><span class="marca-texto">Chamado Ide</span></a>
+    <div class="rodape-grade">
+      <div>
+        <p class="rodape-titulo">Produto</p>
+        <ul><li><a href="#recursos">Recursos</a></li><li><a href="#planos">Planos</a></li><li><a href="#perguntas">Perguntas</a></li></ul>
+      </div>
+      <div>
+        <p class="rodape-titulo">Conta</p>
+        <ul><li><a href="https://app.chamadoide.com.br">Começar teste grátis</a></li><li><a href="https://login.chamadoide.com.br/entrar">Entrar</a></li></ul>
+      </div>
+      <div>
+        <p class="rodape-titulo">Contato</p>
+        <ul><li><a data-whats href="https://wa.me/5511991308008">WhatsApp</a></li><li><a href="#contato">Formulário</a></li></ul>
+      </div>
+      <div>
+        <p class="rodape-titulo">Legal</p>
+        <ul><li><a href="/termos">Termos de uso</a></li><li><a href="/privacidade">Política de privacidade</a></li></ul>
+      </div>
+    </div>
+    <p class="rodape-fim">© <span data-ano>2026</span> Chamado Ide · chamadoide.com.br</p>
+  </div>
+</footer>
+
+<a class="whats" data-whats href="https://wa.me/5511991308008" aria-label="Conversar no WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+</a>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="seletores.js"></script>
+</body>
+</html>
